@@ -1,13 +1,84 @@
 <!doctype html>
-<html lang="es-SV"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Proyecto de sitio informativo de Mario Castillo: perfil, documentación de proyectos y consulta territorial de Usulután."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#082653"><title>Mario Castillo | Perfil y proyectos</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/responsive.css"><script defer src="js/projects.js"></script><script defer src="js/map.js"></script><script defer src="js/gallery.js"></script><script defer src="js/main.js"></script></head>
-<body><a class="skip" href="#contenido">Ir al contenido</a><div class="notice">Vista preliminar · Información y materiales pendientes de verificación</div><header class="header"><div class="shell nav"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">MC</span><span>Mario Castillo<small>Perfil informativo</small></span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menú <span aria-hidden="true">☰</span></button><nav id="nav-links" aria-label="Navegación principal"><a href="#trayectoria">Trayectoria</a><a href="#obras">Obras</a><a href="#territorio">Distritos</a><a href="#vision">Propuestas</a><a href="#galeria">Galería</a></nav></div></header>
-<main id="contenido"><section id="inicio" class="hero"><div class="shell hero-grid"><div class="hero-copy"><p class="eyebrow"><span></span> USULUTÁN · EL SALVADOR</p><h1>Mario<br>Castillo<span class="dot">.</span></h1><p class="lead">Perfil, trayectoria y documentación de proyectos.</p><p class="muted">Espacio de consulta sobre actividades, obras y propuestas. La información se incorporará con sus respectivas fuentes.</p><div class="actions"><a class="btn primary" href="#trayectoria">Consultar trayectoria <span aria-hidden="true">↗</span></a><a class="btn outline" href="#obras">Explorar obras</a></div></div><div class="portrait" id="portrait"><div class="portrait-grid"></div><div class="portrait-inner"><span class="photo-icon" aria-hidden="true">◎</span><strong>Fotografía de perfil</strong><small>Pendiente de incorporación</small></div><div class="photo-label"><span>01 / PERFIL</span><span>Archivo fotográfico</span></div></div></div></section>
-<div class="stats"><div class="shell stats-grid"><div><strong>03</strong><span>Municipios</span></div><div><strong>23</strong><span>Distritos</span></div><div><strong id="total-count">00</strong><span>Proyectos documentados</span></div></div></div>
-<section class="section shell split" id="trayectoria"><div><p class="eyebrow">01 / TRAYECTORIA</p><h2>Perfil y trayectoria</h2></div><div><p class="lead-small">Información biográfica y antecedentes públicos.</p><p class="muted">Este espacio está preparado para incorporar una biografía, actividades comunitarias y documentación de respaldo. No se han incorporado datos biográficos ni se ha confirmado oficialmente la candidatura indicada en el material de referencia.</p><a class="text-link" href="#obras">Consultar documentación <span aria-hidden="true">↗</span></a></div></section>
-<section id="obras" class="section tinted"><div class="shell"><div class="section-head"><div><p class="eyebrow">02 / PROYECTOS</p><h2>Obras documentadas</h2><p class="muted">Consulta los registros disponibles por distrito y categoría.</p></div><span class="count" id="project-count" role="status"></span></div><div class="filters"><label>Buscar<input id="search" type="search" placeholder="Nombre de la obra"></label><label>Distrito<select id="district-filter"><option value="">Todos los distritos</option></select></label><label>Categoría<select id="category-filter"><option value="">Todas las categorías</option></select></label><button class="btn outline" id="clear-filters" type="button">Limpiar filtros</button></div><div class="project-grid" id="project-grid" aria-live="polite"></div></div></section>
-<section class="section shell" id="territorio"><div class="section-head"><div><p class="eyebrow">03 / TERRITORIO</p><h2>Explora Usulután</h2><p class="muted">Consulta los 23 distritos y sus proyectos registrados.</p></div></div><div class="territory-layout"><div class="territory-index"><div class="territory-header"><span>DIVISIÓN MUNICIPAL</span><span>23 distritos</span></div><div id="municipality-tabs" class="tabs" aria-label="Municipios"></div><div id="district-buttons" class="district-grid"></div><div id="map-slot" hidden></div><p class="fine">Selector territorial, no mapa geográfico. Se podrá incorporar un SVG con límites oficiales cuando esté disponible.</p><a class="text-link" href="https://asamblea.gob.sv/node/12806" target="_blank" rel="noopener noreferrer">Fuente territorial: Asamblea Legislativa ↗</a></div><div class="territory-detail" aria-live="polite"><p class="eyebrow">DISTRITO SELECCIONADO</p><h3 id="district-title"></h3><p id="district-municipality" class="muted"></p><div class="district-count"><strong id="district-count">0</strong><span>Obras registradas</span></div><div id="district-projects"></div><a href="#obras" id="district-link" class="btn outline">Ver registros del distrito ↗</a></div></div></section>
-<section class="section dark" id="vision"><div class="shell split"><div><p class="eyebrow">04 / PROPUESTAS</p><h2>Propuestas y documentos</h2></div><div><p class="lead-small">Consulta de propuestas oficiales.</p><p>Esta sección se actualizará cuando existan propuestas publicadas y fuentes verificables. No se presentan compromisos ni proyectos futuros sin documentación.</p><div class="dark-note">Documentación pendiente</div></div></div></section>
-<section class="section shell" id="galeria"><div class="section-head"><div><p class="eyebrow">05 / ARCHIVO VISUAL</p><h2>Galería fotográfica</h2><p class="muted">Fotografías de actividades y proyectos, con su fuente correspondiente.</p></div></div><div class="gallery-grid" id="gallery-grid"></div></section>
-<section class="closing"><div class="shell"><p class="eyebrow">06 / INFORMACIÓN</p><h2>Mario Castillo</h2><p>Espacio informativo en preparación. Los mensajes, datos de contacto y documentos oficiales se publicarán una vez confirmados.</p><a class="btn white" href="#inicio">Volver al inicio ↑</a></div></section></main>
-<footer><div class="shell footer-grid"><div><a class="brand" href="#inicio"><span class="brand-mark">MC</span><span>Mario Castillo<small>Proyecto de sitio informativo</small></span></a><p class="fine">Identidad partidaria, fotografía y contacto pendientes de confirmación.</p></div><div><strong>Explorar</strong><a href="#trayectoria">Trayectoria</a><a href="#obras">Obras</a><a href="#territorio">Distritos</a></div><div><strong>Información</strong><a href="#vision">Propuestas</a><a href="#galeria">Galería</a><a href="https://asamblea.gob.sv/node/12806" target="_blank" rel="noopener noreferrer">Fuente territorial</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> · Mario Castillo</span><span>Prototipo informativo · No es un sitio oficial verificado.</span></div></footer>
-<dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title">Detalle</h2><button type="button" class="close-dialog" aria-label="Cerrar">×</button></div><div id="dialog-content"></div></dialog><noscript><p class="shell">Activa JavaScript para utilizar los filtros y el selector territorial.</p></noscript></body></html>
+<html lang="es-SV">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mario Castillo | Candidato a alcalde de Usulután Oeste</title>
+<meta name="description" content="Conoce a Mario Castillo, su trayectoria comunitaria y las ideas para los cuatro distritos de Usulután Oeste.">
+<link rel="icon" href="media/mc.png">
+<link rel="stylesheet" href="estilos.css">
+<script defer src="proyectos.js"></script>
+</head>
+<body id="inicio">
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><img src="media/mc.png" alt=""><span>Mario Castillo<small>Usulután Oeste</small></span></a>
+<button id="menu" aria-controls="nav" aria-expanded="false">Menú ☰</button>
+<nav id="nav"><a href="#inicio">Inicio</a><a href="#historia">Mi historia</a><a href="#ideas">Distritos</a><a class="btn" href="#ideas">Ver proyectos <span>↗</span></a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap grid">
+<div class="intro">
+<div class="tag">Candidato a alcalde</div>
+<h1>Mario<br><em>Castillo</em></h1>
+<div class="hand">Usulután Oeste</div>
+<p>No hagamos nada nuevo,<br><strong>sigamos trabajando en lo mismo.</strong></p>
+<a class="btn" href="#historia">Conoce mi historia <span>↓</span></a>
+</div>
+<div class="portrait"><img src="media/mario.png" alt="Mario Castillo" fetchpriority="high"></div>
+</div>
+<svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#01bfed" d="M260 110 Q770 108 1440 0V110Z"/>
+<path fill="#ffca23" d="M750 110 Q1140 83 1440 22V110Z"/>
+<path fill="#063da9" d="M0 56 Q675 156 1440 34V110H0Z"/></svg>
+</section>
+<section id="distritos"><div class="wrap bar"><h2>Nuestros distritos</h2><div id="places"></div></div></section>
+<section id="historia" class="wrap grid story">
+<div><div class="tag">Mi historia</div>
+<h2>Ayudar me nació<br>del corazón.</h2>
+<p>Desde hace años he tenido la oportunidad de compartir con muchas familias, conocer sus necesidades y aportar, dentro de mis posibilidades, a nuestra comunidad.</p>
+<p>Cada experiencia me ha enseñado que, cuando trabajamos juntos, incluso las pequeñas acciones pueden hacer una gran diferencia.</p>
+<div class="sign">Mario Castillo</div></div>
+<figure><video controls playsinline preload="none" poster="media/portada.jpg" src="media/comunidad.mp4" aria-label="Jornada comunitaria en un camino"></video><figcaption>Trabajo en comunidad <span>00:42</span></figcaption></figure>
+</section>
+<section id="ideas"><div class="wrap">
+<div class="tag">Proyectos por distrito</div>
+<h2>Explora Usulután Oeste</h2>
+<div class="explorer">
+<div class="mapbox">
+<button id="municipality" aria-expanded="false" aria-controls="districts">Usulután Oeste <span>＋</span></button>
+<svg viewBox="72 75 336 244" xmlns="http://www.w3.org/2000/svg" id="map" role="group" aria-label="Mapa orientativo de Usulután Oeste">
+<g stroke="white" stroke-width="1.5" stroke-linejoin="round" fill="#0754b9">
+<g data-id="2" role="button" aria-label="San Agustín">
+<path d="M218 98L239 109 260 117 255 130 246 134 247 143 234 147 226 146 220 152 207 148 207 140 215 133 214 120 217 115Z"/>
+<g class="labels"><path d="M229 121H183" class="leader"/><text x="179" y="125" text-anchor="end">San Agustín</text></g></g>
+<g data-id="3" role="button" aria-label="San Francisco Javier">
+<path d="M260 117L278 124 293 145 287 159 285 169 274 186 260 187 247 180 240 184 228 177 222 165 220 152 226 146 234 147 247 143 246 134 255 130Z"/>
+<g class="labels"><path d="M265 153H322V132" class="leader"/><text x="336" y="112" text-anchor="middle">San Francisco<tspan x="336" dy="14">Javier</tspan></text></g></g>
+<g data-id="0" role="button" aria-label="Jiquilisco">
+<path d="M207 148L220 152 222 165 228 177 240 184 247 180 260 187 274 186 306 190 301 202 301 213 318 214 311 224 286 220 275 225 266 242 253 238 242 239 235 232 223 233 229 239 237 241 224 248 213 244 205 248 193 243 202 255 217 253 226 263 233 256 249 250 260 249 271 255 290 278 275 279 260 274 245 270 262 277 280 281 297 280 304 286 317 288 325 299 333 294 336 303 292 292 250 281 213 276 172 267 132 252 142 243 149 243 154 235 164 231 169 219 177 214 176 209 190 203 184 186 191 172 193 162Z M206 250L216 247 225 252 220 255Z M233 250L242 245 251 246 242 250Z"/>
+<g class="labels"><path d="M207 204H151" class="leader"/><text x="147" y="208" text-anchor="end">Jiquilisco</text></g></g>
+<g data-id="1" role="button" aria-label="Puerto El Triunfo">
+<path d="M266 242L275 225 286 220 311 224 309 245 305 259 292 265 286 252 279 250 282 259 274 252Z M296 269L313 266 321 275 303 277Z"/>
+<g class="labels"><path d="M291 242H334" class="leader"/><text x="365" y="239" text-anchor="middle">Puerto<tspan x="365" dy="14">El Triunfo</tspan></text></g></g>
+</g></svg>
+<p id="hint">Toca el municipio para ver sus cuatro distritos.</p>
+</div>
+<div class="info">
+<div id="districts" hidden></div>
+<h3 id="location" aria-live="polite">Usulután Oeste</h3>
+<div class="modes"><button id="done">Obras realizadas</button><button id="planned">Ideas</button></div>
+<div id="summary" aria-live="polite"></div>
+</div></div>
+<div id="list">
+<div class="filters">
+<label>Distrito<select id="district"><option value="">Todos los distritos</option></select></label>
+<label>Categoría<select id="category"><option value="">Todas las categorías</option></select></label>
+<label>Buscar<input type="search" id="search" placeholder="Ej. caminos"></label>
+<button id="clear">Limpiar filtros</button>
+</div>
+<p id="count" role="status"></p>
+<div id="cards"></div></div></div></section>
+</main>
+<footer class="wrap bar"><a class="brand" href="#inicio"><img src="media/mc.png" alt="">Mario Castillo</a><span>Usulután Oeste · El Salvador</span><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Cerrar">×</button></form><div class="tag" id="where"></div><h2 id="title"></h2><p id="what"></p><strong id="detailLabel">¿Cómo empezar?</strong><p id="how"></p></dialog>
+</body></html>
