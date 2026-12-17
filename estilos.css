@@ -128,3 +128,35 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
 .info h3{margin:14px 0}
 #districts button,.modes button{font-size:13px}
 }
+
+/* Entrada de los cuatro distritos */
+#welcome{
+ position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+ background:radial-gradient(ellipse at center,#fff 5%,#edf8ff 62%,#d6edff);
+ animation:welcome-out .35s ease-in 1.75s forwards;
+}
+#skipIntro{
+ position:absolute;top:max(14px,env(safe-area-inset-top));right:5%;
+ color:var(--blue);background:transparent;padding:12px;font-size:14px;
+}
+#skipIntro span{margin-left:5px}
+.welcome-content{text-align:center;width:100%;pointer-events:none}
+.welcome-content svg{
+ width:min(63vw,40vh,290px);display:block;margin:0 auto 12px;
+ overflow:visible;filter:drop-shadow(0 9px 10px #03419815)
+}
+.piece{animation:join-map .65s cubic-bezier(.18,.8,.28,1.1) both}
+.piece:nth-child(1){--from:-22px,-26px;animation-delay:.23s}
+.piece:nth-child(2){--from:26px,-22px;animation-delay:.37s}
+.piece:nth-child(3){--from:-36px,18px;animation-delay:.04s}
+.piece:nth-child(4){--from:32px,18px;animation-delay:.51s}
+.dawn{animation:rise-sun .6s ease-out .68s both}
+.coast{transform-origin:119px 294px;animation:draw-coast .65s ease-in-out .72s both}
+.welcome-line{font:clamp(24px,min(7.2vw,6vh),41px)/1.1 Hand,cursive;color:var(--blue);animation:welcome-in .42s ease-out .08s both}
+.welcome-content strong{display:block;font:700 clamp(29px,min(9vw,8vh),62px)/1.15 Display,Arial,sans-serif;letter-spacing:-.055em;margin-top:5px;animation:welcome-in .45s ease-out .32s both}
+@keyframes join-map{from{opacity:0;transform:translate(var(--from))}to{opacity:1;transform:translate(0,0)}}
+@keyframes rise-sun{from{opacity:0;transform:translate(-14px,35px)}to{opacity:1;transform:translate(0,0)}}
+@keyframes draw-coast{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes welcome-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes welcome-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#welcome{display:none}}
