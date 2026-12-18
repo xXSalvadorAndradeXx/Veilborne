@@ -13,8 +13,26 @@ const ideas = [
 const $ = s => document.querySelector(s);
 const d = $('#district'), c = $('#category'), q = $('#search'), modal = $('dialog');
 const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-// Cada obra requiere distrito, categoría, nombre, descripción y fecha o fuente.
-const obras = [];
+// Registro de actividades: distrito, categoría, título, descripción, fuente y medios opcionales.
+const baseMadreSal = 'public/images/obras/isla-madre-sal/';
+const obras = [
+ [1, 'Desarrollo comunitario', 'Jornada comunitaria en Isla Madre Sal',
+  'Convivencia con los habitantes de Isla Madre Sal, con entrega de sorbetes y juguetes, rifas y piñatas.',
+  'Actividad documentada mediante las fotografías y el video proporcionados. Fecha de realización no indicada.',
+  {
+   location: 'Isla Madre Sal, Bahía de Jiquilisco · Puerto El Triunfo · Usulután Oeste',
+   cover: 1,
+   photos: [
+    {src: baseMadreSal + '01-convivencia.webp', alt: 'Participantes durante la convivencia comunitaria.'},
+    {src: baseMadreSal + '02-mural-manglares.webp', alt: 'Mural comunitario con un mensaje de protección de los manglares.'},
+    {src: baseMadreSal + '03-mural-isla.webp', alt: 'Mural que identifica a Isla Madre Sal.'},
+    {src: baseMadreSal + '04-jornada.webp', alt: 'Habitantes reunidos durante la jornada comunitaria.'},
+    {src: baseMadreSal + '05-entrega.jpeg', alt: 'Entrega de artículos durante la actividad.'}
+   ],
+   video: {src: 'public/videos/isla-madre-sal.mp4', duration: '1:18'}
+  }
+ ]
+];
 const zones = [...document.querySelectorAll('#map [data-id]')];
 let expanded=false, completed=true;
 function reset(){c.value=q.value='';}
@@ -58,12 +76,99 @@ $('#planned').onclick=()=>switchMode(false);
 function el(tag,value){
  const node=document.createElement(tag);node.textContent=value;return node;
 }
-function openDetail([i,cat,title,what,how]){
- $('#where').textContent=districts[i];$('#title').textContent=title;
- $('#what').textContent=what;$('#how').textContent=how;
- $('#detailLabel').textContent=completed?'Registro de la obra':'¿Cómo empezar?';
- modal.showModal();
+let activePhoto = 0;
+let activeMedia = null;
+function selectMedia(kind){
+ if(!activeMedia)return;
+ const photos=kind==='photos';
+ $('#showPhotos').setAttribute('aria-pressed',photos);
+ $('#showVideo').setAttribute('aria-pressed',!photos);
+ $('#galleryPanel').hidden=!photos;
+ $('#videoPanel').hidden=photos;
+ if(photos)$('#projectVideo').pause();
 }
+$('#showPhotos').onclick=()=>selectMedia('photos');
+$('#showVideo').onclick=()=>selectMedia('video');
+function showPhoto(index) {
+ if(!activeMedia?.photos.length)return;
+ const photos=activeMedia.photos;
+ activePhoto=(index+photos.length)%photos.length;
+ const photo=photos[activePhoto];
+ const img=$('#projectPhoto');
+ img.src=photo.src;img.alt=photo.alt;
+ $('#photoCaption').textContent=photo.alt;
+ $('#photoCounter').textContent=(activePhoto+1)+' / '+photos.length;
+ [...$('#photoThumbs').children].forEach((thumb,i)=>thumb.setAttribute('aria-pressed',i===activePhoto));
+}
+function closeMedia(){
+ const video=$('#projectVideo');
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
+ $('#photoThumbs').replaceChildren();
+ $('#projectPhoto').removeAttribute('src');
+ activeMedia=null;
+}
+function openDetail([i,cat,title,what,how,media]){
+ $('#where').textContent=districts[i]+' · '+cat;
+ $('#title').textContent=title;
+ $('#what').textContent=what;$('#how').textContent=how;
+ $('#detailLabel').textContent=completed?'Registro de la actividad':'¿Cómo empezar?';
+ $('#projectLocation').hidden=!media?.location;
+ $('#projectLocation').textContent=media?.location||'';
+ $('#projectEvidence').hidden=!media;
+ modal.classList.toggle('with-media',!!media);
+ if(media){
+  activeMedia=media;
+  const thumbs=$('#photoThumbs');
+  thumbs.replaceChildren();
+  media.photos.forEach((photo,index)=>{
+   const button=document.createElement('button');
+   button.type='button';button.className='photo-thumb';
+   button.setAttribute('aria-label','Ver foto '+(index+1)+': '+photo.alt);
+   const image=document.createElement('img');
+   image.src=photo.src;image.alt='';image.loading='lazy';
+   button.append(image);button.onclick=()=>showPhoto(index);thumbs.append(button);
+  });
+  showPhoto(media.cover??0);
+  $('#projectVideo').src=media.video.src;
+  $('#videoDuration').textContent=media.video.duration;
+  $('#photoTabCount').textContent=String(media.photos.length);
+  $('#videoTabDuration').textContent=media.video.duration;
+  selectMedia('photos');
+ }
+ modal.showModal();
+ modal.scrollTop=0;
+}
+$('#photoPrev').onclick=()=>showPhoto(activePhoto-1);
+$('#photoNext').onclick=()=>showPhoto(activePhoto+1);
+modal.addEventListener('keydown',e=>{
+ if(!activeMedia||$('#galleryPanel').hidden||!e.target.closest('#galleryPanel'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();showPhoto(activePhoto+(e.key==='ArrowLeft'?-1:1));
+ }
+});
+// Permitir avanzar fotos deslizando sobre la imagen sin impedir el desplazamiento vertical.
+let touchStart=null;
+const photoStage=$('.photo-stage');
+photoStage.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||e.target.closest('button'))return;
+ touchStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+});
+photoStage.addEventListener('pointerup',e=>{
+ if(!touchStart||e.pointerId!==touchStart.id)return;
+ const dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;
+ touchStart=null;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)showPhoto(activePhoto+(dx<0?1:-1));
+});
+photoStage.addEventListener('pointercancel',()=>{touchStart=null;});
+modal.addEventListener('close',closeMedia);
+modal.addEventListener('click',e=>{
+ if(e.target===modal){
+  const r=modal.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+ }
+});
 function render(){
  const id=d.value;
  const matches=([i])=>id===''||Number(id)===i;
@@ -76,9 +181,9 @@ function render(){
  const summary=$('#summary');
  summary.replaceChildren();
  if(!rows.length){
-  summary.append(el('p','Aún no hay obras realizadas registradas para '+$('#location').textContent+'.'));
-  const show=el('button','Ver ideas para '+$('#location').textContent+' →');
-  show.onclick=()=>switchMode(false);summary.append(show);
+  summary.append(el('p',(completed?'Aún no hay actividades realizadas registradas para ':'Aún no hay ideas registradas para ')+$('#location').textContent+'.'));
+  const show=el('button',(completed?'Ver ideas':'Ver actividades realizadas')+' de '+$('#location').textContent+' →');
+  show.onclick=()=>switchMode(!completed);summary.append(show);
  }else if(id===''){
   if(!expanded){
    summary.append(el('p','Consulta los proyectos de Jiquilisco, Puerto El Triunfo, San Agustín y San Francisco Javier.'));
@@ -87,7 +192,7 @@ function render(){
   }else{
    summary.append(el('p','Selecciona un distrito para consultar sus proyectos o explora el listado completo.'));
   }
-  const list=el('a','Ver '+rows.length+(completed?' obras':' ideas')+' ↓');
+  const list=el('a','Ver '+rows.length+(completed?(rows.length===1?' actividad':' actividades'):(rows.length===1?' idea':' ideas'))+' ↓');
   list.href='#list';summary.append(list);
  }else{
   rows.forEach(row=>{
@@ -101,14 +206,29 @@ function render(){
  $('#list').hidden=!rows.length;
  const cards=$('#cards');cards.replaceChildren();
  rows.forEach(row=>{
-  const [i,cat,title,what]=row;
-  if((c.value && c.value!==cat)||!normalize([districts[i],...row.slice(1)].join(' ')).includes(normalize(q.value.trim())))return;
+  const [i,cat,title,what,how,media]=row;
+  const searchable=[districts[i],cat,title,what,how,media?.location||''].join(' ');
+  if((c.value && c.value!==cat)||!normalize(searchable).includes(normalize(q.value.trim())))return;
   const card=document.createElement('button');
-  card.append(el('small',districts[i]+' · '+cat),el('b',title),el('span',what),el('strong',completed?'Ver obra ↗':'Ver idea ↗'));
+  card.type='button';card.className='project-card';
+  const body=document.createElement('div');body.className='project-card-body';
+  if(media){
+   card.classList.add('project-card--media');
+   const cover=document.createElement('div');cover.className='project-card-cover';
+   const photo=media.photos[media.cover??0];
+   const image=document.createElement('img');image.src=photo.src;image.alt='';image.loading='lazy';
+   cover.append(image);card.append(cover);
+  }
+  body.append(el('small',districts[i]+' · '+cat),el('b',title),el('span',what));
+  if(media){
+   const meta=el('small',media.photos.length+' fotografías · 1 video');meta.className='project-media-count';
+   body.append(meta);
+  }
+  body.append(el('strong',completed?'Ver actividad ↗':'Ver idea ↗'));card.append(body);
   card.onclick=()=>openDetail(row);cards.append(card);
  });
  const n=cards.childElementCount;
- $('#count').textContent=n?n+(completed?' obra':' idea')+(n===1?'':'s'):'No hay coincidencias. Prueba con otro término o limpia los filtros.';
+ $('#count').textContent=n?n+(completed?(n===1?' actividad realizada':' actividades realizadas'):(n===1?' idea':' ideas')):'No hay coincidencias. Prueba con otro término o limpia los filtros.';
 }
 d.onchange=()=>{const id=d.value;if(!expanded)expand(true);selectDistrict(id);};
 [c,q].forEach(field=>field.oninput=render);
@@ -118,3 +238,11 @@ function toggle(open){$('#nav').classList.toggle('open',open);$('#menu').setAttr
 $('#menu').onclick=()=>toggle(!$('#nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))toggle(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);});
+
+// Los enlaces del pie abren el distrito correspondiente en el explorador.
+document.querySelectorAll('[data-footer-district]').forEach(link=>{
+ link.addEventListener('click',()=>{
+  expand(true);
+  selectDistrict(link.dataset.footerDistrict);
+ });
+});

@@ -8,6 +8,7 @@
 <link rel="icon" href="media/mc.png">
 <link rel="stylesheet" href="estilos.css">
 <script defer src="proyectos.js"></script>
+<script defer src="redes.js"></script>
 </head>
 <body id="inicio">
 <div id="welcome" aria-label="Bienvenida a Usulután Oeste" role="region">
@@ -44,7 +45,7 @@
 <div class="tag">Candidato a alcalde</div>
 <h1>Mario<br><em>Castillo</em></h1>
 <div class="hand">Usulután Oeste</div>
-<p>No hagamos nada nuevo,<br><strong>sigamos trabajando en lo mismo.</strong></p>
+<p class="hero-motto">Miremos hacia el futuro,<br><strong>sin olvidar de dónde venimos.</strong></p>
 <a class="btn" href="#historia">Conoce mi historia <span>↓</span></a>
 </div>
 <div class="portrait"><img src="media/mario.png" alt="Mario Castillo" fetchpriority="high"></div>
@@ -57,9 +58,10 @@
 <section id="distritos"><div class="wrap bar"><h2>Nuestros distritos</h2><div id="places"></div></div></section>
 <section id="historia" class="wrap grid story">
 <div><div class="tag">Mi historia</div>
-<h2>Ayudar me nació<br>del corazón.</h2>
-<p>Desde hace años he tenido la oportunidad de compartir con muchas familias, conocer sus necesidades y aportar, dentro de mis posibilidades, a nuestra comunidad.</p>
-<p>Cada experiencia me ha enseñado que, cuando trabajamos juntos, incluso las pequeñas acciones pueden hacer una gran diferencia.</p>
+<h2>Valoremos lo que hemos construido.</h2>
+<p class="story-lead">Trabajemos por lo que aún podemos alcanzar.</p>
+<p>Con recursos limitados y el esfuerzo de muchas personas, hemos logrado realizar proyectos en beneficio de nuestras comunidades. Con mayores recursos y una gestión responsable, podremos dar continuidad a ese trabajo y ampliar su alcance.</p>
+<p>El propósito sigue siendo el mismo: servir con humildad, escuchar a nuestra gente y contribuir al desarrollo de Usulután Oeste.</p>
 <div class="sign">Mario Castillo</div></div>
 <figure><video controls playsinline preload="none" poster="media/portada.jpg" src="media/comunidad.mp4" aria-label="Jornada comunitaria en un camino"></video><figcaption>Trabajo en comunidad <span>00:42</span></figcaption></figure>
 </section>
@@ -101,7 +103,85 @@
 </div>
 <p id="count" role="status"></p>
 <div id="cards"></div></div></div></section>
+<section class="civic-section" id="participacion" aria-labelledby="civic-title">
+  <div class="wrap civic-layout">
+    <div class="civic-copy">
+      <div class="tag">Usulután Oeste</div>
+      <h2 id="civic-title">Vota PCN</h2>
+      <p class="civic-vote-name">Vota Mario Castillo</p>
+    </div>
+    <aside class="civic-reference" aria-label="Identificación del partido">
+      <img src="public/images/logo/pcn.webp" alt="Logo del Partido de Concertación Nacional (PCN)" width="900" height="600" loading="lazy">
+      <div class="civic-party">
+        <strong>Partido de Concertación Nacional</strong>
+        <span>Mario Castillo · Usulután Oeste</span>
+      </div>
+    </aside>
+  </div>
+</section>
 </main>
-<footer class="wrap bar"><a class="brand" href="#inicio"><img src="media/mc.png" alt="">Mario Castillo</a><span>Usulután Oeste · El Salvador</span><a href="#inicio">Volver arriba ↑</a></footer>
-<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Cerrar">×</button></form><div class="tag" id="where"></div><h2 id="title"></h2><p id="what"></p><strong id="detailLabel">¿Cómo empezar?</strong><p id="how"></p></dialog>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-identity">
+      <a class="brand footer-brand" href="#inicio"><img src="media/mc.png" alt="" loading="lazy"><span>Mario Castillo<small>Usulután Oeste</small></span></a>
+      <p>Información sobre actividades comunitarias e ideas para los distritos de Usulután Oeste, El Salvador.</p>
+      <div class="footer-party"><img src="public/images/logo/pcn.webp" alt="PCN" width="900" height="600" loading="lazy"><span>Partido de Concertación Nacional</span></div>
+    </div>
+    <div class="footer-links">
+      <h2>Explorar</h2>
+      <a href="#historia">Mi historia</a>
+      <a href="#ideas">Proyectos por distrito</a>
+      <a href="#participacion">Mensaje electoral</a>
+    </div>
+    <div class="footer-links">
+      <h2>Usulután Oeste</h2>
+      <a href="#ideas" data-footer-district="0">Jiquilisco</a>
+      <a href="#ideas" data-footer-district="1">Puerto El Triunfo</a>
+      <a href="#ideas" data-footer-district="2">San Agustín</a>
+      <a href="#ideas" data-footer-district="3">San Francisco Javier</a>
+    </div>
+    <div class="footer-links footer-contact">
+      <h2>Información</h2>
+      <a href="https://tse.gob.sv/" target="_blank" rel="noopener noreferrer">Tribunal Supremo Electoral <span aria-hidden="true">↗</span></a>
+      <section id="footerSocials" class="footer-socials" hidden aria-label="Redes sociales">
+        <h2>Redes sociales</h2>
+        <div id="socialLinks" class="social-links"></div>
+      </section>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="footerYear">2026</span> Mario Castillo. Todos los derechos reservados.</span>
+    <a class="back-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<dialog aria-labelledby="title" class="project-dialog">
+<form method="dialog" class="dialog-close"><button autofocus aria-label="Cerrar detalles">×</button></form>
+<div class="tag" id="where"></div>
+<h2 id="title"></h2>
+<p id="projectLocation" class="project-location" hidden></p>
+<p id="what"></p>
+<section id="projectEvidence" hidden aria-label="Registro fotográfico y audiovisual">
+  <div class="media-switch" role="group" aria-label="Tipo de contenido multimedia">
+    <button type="button" id="showPhotos" aria-pressed="true" aria-controls="galleryPanel"><span>Fotografías</span><small id="photoTabCount"></small></button>
+    <button type="button" id="showVideo" aria-pressed="false" aria-controls="videoPanel"><span>Video</span><small id="videoTabDuration"></small></button>
+  </div>
+  <div class="evidence-grid">
+    <section id="galleryPanel" class="gallery-panel" aria-labelledby="galleryTitle">
+      <h3 id="galleryTitle">Galería de fotografías</h3>
+      <div class="photo-stage">
+        <img id="projectPhoto" alt="">
+        <button id="photoPrev" class="photo-nav prev" type="button" aria-label="Fotografía anterior">‹</button>
+        <button id="photoNext" class="photo-nav next" type="button" aria-label="Fotografía siguiente">›</button>
+      </div>
+      <div class="photo-caption-line"><p id="photoCaption" aria-live="polite"></p><span id="photoCounter" aria-live="polite"></span></div>
+      <div id="photoThumbs" class="photo-thumbs" aria-label="Seleccionar fotografía"></div>
+    </section>
+    <section id="videoPanel" class="video-panel" aria-labelledby="videoTitle" hidden>
+      <div class="video-title"><h3 id="videoTitle">Video de la jornada</h3><span id="videoDuration"></span></div>
+      <video id="projectVideo" controls playsinline preload="none" aria-label="Registro audiovisual de la jornada en Isla Madre Sal"></video>
+    </section>
+  </div>
+</section>
+<div class="project-record"><strong id="detailLabel">¿Cómo empezar?</strong><p id="how"></p></div>
+</dialog>
 </body></html>
