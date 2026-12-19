@@ -1,7 +1,7 @@
-@font-face{font-family:Inter;src:url(fonts/Inter_400Regular.ttf)}
-@font-face{font-family:Inter;font-weight:700;src:url(fonts/Inter_700Bold.ttf)}
-@font-face{font-family:Display;font-weight:700;src:url(fonts/Montserrat_700Bold.ttf)}
-@font-face{font-family:Hand;src:url(fonts/Caveat_700Bold.ttf)}
+@font-face{font-family:Inter;src:url(fonts/Inter_400Regular.ttf);font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/Inter_700Bold.ttf);font-display:swap}
+@font-face{font-family:Display;font-weight:700;src:url(fonts/Montserrat_700Bold.ttf);font-display:swap}
+@font-face{font-family:Hand;src:url(fonts/Caveat_700Bold.ttf);font-display:swap}
 *{box-sizing:border-box}
 :root{--blue:#063da9;--ink:#072550;scroll-behavior:smooth;scroll-padding-top:78px}
 body,h1,h2,figure{margin:0}
@@ -14,7 +14,7 @@ button{font-weight:700}
 header{position:sticky;top:0;background:white;z-index:5;box-shadow:0 2px 12px #0936730a}
 header .bar{height:78px}
 .brand{gap:10px;font:700 20px/1.15 Display;letter-spacing:-1px}
-.brand img{width:62px}
+.brand img{width:62px;height:auto}
 .brand small{display:block;text-transform:uppercase;letter-spacing:2px;color:var(--blue);font:700 10px Inter;margin-top:4px}
 nav{gap:36px;font-size:14px}
 a:hover,#clear:hover{color:#0067df}
@@ -34,7 +34,7 @@ em{color:var(--blue);font-style:normal}
 .hand{margin-top:6px;background:linear-gradient(transparent 79%,#ffcf25 79% 92%,transparent 92%)}
 .intro p{font-size:clamp(18px,1.6vw,23px);line-height:1.42;letter-spacing:-.03em;margin:30px 0 23px}
 .portrait{align-self:end;position:relative;isolation:isolate}
-.portrait img{width:100%;display:block;border-radius:49% 49% 0 0;border:7px solid white;border-bottom:none}
+.portrait img{width:100%;height:auto;display:block;border-radius:49% 49% 0 0;border:7px solid white;border-bottom:none}
 .portrait:before,.portrait:after{content:"";position:absolute;inset:-4% -8% -20% 4%;background:#0e5aca;border-radius:50% 50% 0 0;z-index:-1;transform:rotate(13deg)}
 .portrait:after{inset:-6% -11% -15% 0;background:none;border:2px solid white;transform:rotate(20deg)}
 .wave{position:absolute;width:100%;height:clamp(62px,7vw,115px);bottom:-1px;left:0;pointer-events:none}
@@ -103,7 +103,7 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
 #map.expanded [data-id="2"]{fill:#049dd8}
 #map.expanded [data-id="3"]{fill:#0070cb}
 #map.expanded [data-id="1"]{fill:#032e83}
-#map.expanded [data-id][aria-pressed=true]{fill:#ffca23}
+#map.expanded [data-id]:is(:hover,:focus-visible,[aria-pressed=true]){fill:#ffca23}
 #map text{fill:var(--ink);stroke:none;font:bold 9.3px Inter,Arial,sans-serif}
 #map .leader{stroke:#45698e;stroke-width:.9;fill:none}
 #map .labels{pointer-events:all}
@@ -160,219 +160,3 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
 @keyframes welcome-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes welcome-out{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#welcome{display:none}}
-
-/* Registro de actividades: la fotografía se presenta sin alterar su contenido. */
-#cards .project-card{padding:0;overflow:hidden;gap:0;border:1px solid #d6e4f1}
-.project-card-body{display:flex;flex:1;flex-direction:column;gap:14px;padding:28px;min-width:0}
-#cards .project-card-body span{margin:0}
-#cards .project-card--media{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
-.project-card-cover{min-height:245px;background:#e1effb;overflow:hidden}
-.project-card-cover img{display:block;width:100%;height:100%;max-height:340px;object-fit:cover;object-position:center 42%}
-#cards .project-card--media .project-card-body{justify-content:center;gap:12px}
-#cards .project-card--media b{font-size:clamp(24px,2.8vw,36px);letter-spacing:-.045em}
-#cards .project-card--media strong{margin-top:8px;display:inline-block}
-#cards .project-media-count{font-size:13px;color:#435873}
-.project-dialog{max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
-.project-dialog.with-media{width:min(94%,1000px);padding:clamp(18px,3vw,36px)}
-.dialog-close{display:flex;justify-content:flex-end;margin:-8px -6px 4px}
-.dialog-close button{float:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#edf6ff;color:var(--blue)}
-.dialog-close button:hover{background:#dbeeff}
-.project-dialog h2{font-size:clamp(25px,3.5vw,38px);line-height:1.13}
-.project-dialog .project-location{font-weight:700;color:var(--blue);font-size:14px;margin:8px 0}
-.project-dialog .tag{font-size:12px;line-height:1.45;letter-spacing:1px}
-.evidence-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;margin:24px 0;align-items:start}
-.gallery-panel,.video-panel{min-width:0}
-.gallery-panel h3,.video-title h3{font-size:16px;margin:0 0 12px}
-.video-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.video-title span,#photoCounter{color:#435873;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.photo-stage{position:relative;display:grid;place-items:center;background:#0b213a;border-radius:14px;overflow:hidden;height:clamp(240px,40vw,360px)}
-.photo-stage img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
-.project-dialog .photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:1;float:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#061a30e8;color:white;font-size:32px;box-shadow:0 2px 8px #0003}
-.photo-nav.prev{left:8px}.photo-nav.next{right:8px}
-.photo-nav:hover{background:var(--blue)}
-.photo-caption-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:52px;margin:8px 0}
-.project-dialog .photo-caption-line p{font-size:13px;line-height:1.45;margin:0}
-.photo-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.project-dialog .photo-thumb{float:none;aspect-ratio:1;display:block;width:100%;padding:2px;overflow:hidden;border-radius:9px;border:2px solid #d6e4f1;background:#edf6ff}
-.photo-thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px}
-.project-dialog .photo-thumb[aria-pressed=true]{border-color:var(--blue)}
-.project-dialog video{width:100%;max-height:430px;height:auto;aspect-ratio:478/850;background:#0b213a;border-radius:14px;object-fit:contain}
-.project-record{border-top:1px solid #d6e4f1;padding-top:16px}
-.project-record p{font-size:14px;margin:6px 0 0}
-.project-card:focus-visible,.photo-thumb:focus-visible,.photo-nav:focus-visible,.dialog-close button:focus-visible{outline:3px solid #ffbf00;outline-offset:3px}
-@media(max-width:800px){
- .evidence-grid{grid-template-columns:minmax(0,1fr)}
- .project-dialog video{max-height:65vh;width:auto;max-width:100%;margin:auto}
-}
-@media(max-width:580px){
- #cards .project-card--media{grid-template-columns:100%}
- .project-card-cover{min-height:0;aspect-ratio:16/10}
- .project-card-body{padding:22px}
- .project-dialog.with-media{width:94%;padding:18px;max-height:92dvh}
- .photo-stage{height:clamp(230px,72vw,340px)}
- .project-dialog .tag{font-size:10px}
-}
-
-/* Selección accesible del mapa: evitar el rectángulo del foco nativo del SVG. */
-#map [data-id]{
- outline:none;
- -webkit-tap-highlight-color:transparent;
-}
-#map.expanded [data-id]:hover:not([aria-pressed=true]){filter:brightness(1.12)}
-#map.expanded [data-id][aria-pressed=true]{fill:#ffca23}
-#map.expanded [data-id]:focus-visible>path{
- stroke:#fff;
- stroke-width:3;
- filter:drop-shadow(0 0 1.4px #072550);
-}
-#districts button:focus:not(:focus-visible),#municipality:focus:not(:focus-visible){outline:none}
-#districts button:focus-visible,#municipality:focus-visible,.modes button:focus-visible{
- outline:3px solid #0754b9;
- outline-offset:3px;
-}
-#districts button,.modes button,#municipality{min-height:44px}
-
-/* Acceso rápido al archivo multimedia, utilizable con tacto, teclado o ratón. */
-.media-switch{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:6px;
- padding:5px;
- margin-top:24px;
- border:1px solid #d6e4f1;
- background:#f0f6fc;
- border-radius:15px;
-}
-.project-dialog .media-switch button{
- float:none;
- font:700 15px/1.4 Inter,Arial,sans-serif;
- color:#395372;
- border-radius:10px;
- display:flex;
- flex-wrap:wrap;
- align-items:center;
- justify-content:center;
- gap:8px;
- min-height:46px;
- padding:9px 12px;
- background:transparent;
-}
-.project-dialog .media-switch button[aria-pressed=true]{
- color:var(--blue);
- background:white;
- box-shadow:0 2px 8px #07255012;
-}
-.media-switch small{font-size:12px;color:inherit;font-variant-numeric:tabular-nums}
-.media-switch button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.evidence-grid{grid-template-columns:minmax(0,1fr);margin:16px 0 24px}
-.gallery-panel{width:100%;max-width:760px;margin:auto}
-.photo-stage{height:clamp(260px,48vh,460px);touch-action:pan-y}
-.photo-thumbs{max-width:440px;margin:auto}
-.video-panel{width:100%;max-width:580px;margin:auto}
-.project-dialog video{width:auto;max-width:100%;max-height:min(64vh,520px);margin:auto}
-@media(max-width:580px){
- .media-switch{margin-top:18px}
- .project-dialog .media-switch button{font-size:13px;gap:5px;padding:8px 6px}
- .photo-stage{height:clamp(230px,67vw,340px)}
- .photo-caption-line{min-height:44px}
-}
-
-/* Lema de portada y mensaje de continuidad. */
-.intro .hero-motto{
- font-size:clamp(19px,2.1vw,29px);
- line-height:1.32;
- letter-spacing:-.032em;
- max-width:540px;
-}
-.intro .hero-motto strong{color:var(--blue)}
-.story h2{font-size:clamp(30px,3.5vw,48px);line-height:1.12}
-.story .story-lead{font-size:clamp(16px,1.7vw,20px);font-weight:700;line-height:1.45;color:var(--blue);margin:10px 0 18px}
-@media(max-width:780px){
- .intro .hero-motto{font-size:clamp(18px,4.55vw,24px);margin:20px auto 16px}
-}
-
-/* Información ciudadana y pie de página */
-.civic-section{
- background:linear-gradient(145deg,#052d7b 0%,#063da9 55%,#074eae 100%);
- color:#fff;
- padding:clamp(46px,7vw,90px) 0;
- overflow:hidden;
-}
-.civic-layout{
- display:grid;
- grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);
- align-items:center;
- gap:clamp(24px,5vw,76px);
-}
-.civic-copy .tag{color:#dbeeff;letter-spacing:1.8px;font-size:12px}
-.civic-copy h2{font-size:clamp(33px,4.4vw,58px);line-height:1.08;max-width:690px;margin:17px 0;letter-spacing:-.045em}
-.civic-copy p{color:#e0edff;font-size:clamp(16px,1.65vw,19px);max-width:640px;margin-bottom:26px;line-height:1.65}
-.civic-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.civic-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid transparent;border-radius:11px;min-height:48px;padding:12px 18px;line-height:1.4;font-size:14px;transition:background .2s,color .2s}
-.civic-primary{background:#ffca23;color:#072550}
-.civic-primary:hover{background:#ffdc63;color:#072550}
-.civic-secondary{background:transparent;border-color:#8eb3ef;color:white}
-.civic-secondary:hover{background:#ffffff18;color:white}
-.civic-reference{
- padding:clamp(14px,2vw,24px);
- background:#ffffff0f;
- border:1px solid #ffffff42;
- border-radius:20px;
-}
-.civic-reference img{width:100%;height:auto;display:block;border-radius:11px}
-.civic-party{display:grid;gap:4px;padding:15px 2px 2px}
-.civic-party strong{font-size:15px;color:white}
-.civic-party span{font-size:13px;color:#c8ddff}
-.site-footer{background:#071a38;color:#edf4ff;padding:0;position:relative}
-.footer-grid{display:grid;grid-template-columns:minmax(220px,1.65fr) minmax(130px,1fr) minmax(150px,1fr) minmax(140px,1fr);gap:clamp(20px,3vw,44px);padding:clamp(36px,5vw,65px) 0}
-.footer-identity,.footer-links{min-width:0}
-.footer-brand{justify-content:flex-start;width:fit-content}
-.footer-brand img{width:60px;height:60px;object-fit:contain;padding:4px;background:white;border-radius:12px}
-.footer-brand small{color:#a8d0ff}
-.footer-identity p{max-width:330px;color:#b1c5e1;line-height:1.65;font-size:14px;margin:19px 0}
-.footer-party{display:flex;gap:10px;align-items:center;color:#b1c5e1;font-size:12px;max-width:260px}
-.footer-party img{width:64px;height:auto;display:block;border-radius:5px}
-.footer-links h2{font:700 14px/1.3 Inter,Arial,sans-serif;letter-spacing:.025em;color:white;margin:4px 0 18px}
-.footer-links>a{display:block;color:#bfd0e9;font-size:14px;font-weight:400;margin:0 0 13px;line-height:1.45;overflow-wrap:anywhere}
-.footer-links a:hover,.footer-bottom a:hover{color:#ffda52}
-.footer-socials{margin-top:24px}
-.social-links{display:flex;flex-direction:column;gap:10px}
-.social-links a{display:inline-flex;gap:9px;align-items:center;width:fit-content;font-weight:400;color:#bfd0e9;font-size:14px}
-.social-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #456080;background:#122c50;border-radius:9px;font:700 17px/1 Inter,Arial,sans-serif;color:white}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0;border-top:1px solid #253b59;font-size:12px;color:#a8bddb}
-.back-top{display:inline-flex;align-items:center;gap:7px;color:#edf4ff;font-size:13px}
-.back-top span{display:grid;place-items:center;width:30px;height:30px;border:1px solid #456080;border-radius:8px}
-.civic-button:focus-visible,.site-footer a:focus-visible{outline:3px solid #ffda52;outline-offset:4px}
-@media(max-width:980px){
- .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
-}
-@media(max-width:760px){
- .civic-layout{grid-template-columns:minmax(0,1fr)}
- .civic-reference{max-width:420px}
-}
-@media(max-width:520px){
- .civic-actions{flex-direction:column;align-items:stretch}
- .civic-button{justify-content:space-between}
- .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
- .footer-identity,.footer-contact{grid-column:1/-1}
- .footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}
-}
-
-/* Mensaje electoral suministrado por el responsable del sitio. */
-.civic-copy #civic-title{
- font-size:clamp(48px,7.6vw,104px);
- margin:20px 0 6px;
- color:#fff;
- font-weight:700;
- line-height:1.02;
- letter-spacing:-.055em;
-}
-.civic-copy .civic-vote-name{
- font-family:Display,Inter,Arial,sans-serif;
- font-size:clamp(25px,3.8vw,52px);
- line-height:1.16;
- color:#ffda52;
- letter-spacing:-.035em;
- font-weight:700;
- margin:0;
-}
