@@ -58,6 +58,7 @@
 <link rel="icon" href="media/mc.png">
 <link rel="stylesheet" href="estilos.css">
 <script defer src="proyectos.js"></script>
+<script defer src="redes.js"></script>
 </head>
 <body id="inicio">
 <div id="welcome" hidden data-nosnippet aria-label="Bienvenida a Usulután Oeste" role="region">
@@ -94,7 +95,8 @@
 <div class="tag">Candidato a alcalde · PCN</div>
 <h1>Mario <br><em>Castillo</em></h1>
 <div class="hand">Usulután Oeste</div>
-<p>No hagamos nada nuevo,<br><strong>sigamos trabajando en lo mismo.</strong></p>
+<p>Sigamos trabajando y haciendo lo que hacemos bien, obras y desarrollo
+<strong class="lema">Lo que ya empezó,<br><span>se termina y se supera.</span></strong></p>
 <a class="btn" href="#historia">Conoce mi historia <span>↓</span></a>
 </div>
 <div class="portrait"><img src="media/mario.png" alt="Mario Castillo" width="1254" height="1254" fetchpriority="high" decoding="async"></div>
@@ -152,6 +154,30 @@
 <p id="count" role="status"></p>
 <div id="cards"></div></div></div></section>
 </main>
-<footer class="wrap bar"><a class="brand" href="#inicio"><img src="media/mc.png" alt="" width="1312" height="1199">Mario Castillo</a><span>Usulután Oeste · El Salvador</span><a href="#inicio">Volver arriba ↑</a></footer>
+<footer id="pie" class="site-footer">
+<div class="wrap">
+  <div class="foot-main">
+    <a class="brand" href="#inicio"><img src="media/mc.png" alt="" width="1312" height="1199"><span>Mario Castillo<small>Usulután Oeste · El Salvador</small></span></a>
+    <div id="footerSocials" hidden><h2>Redes sociales</h2><div id="socialLinks" class="social-row"></div></div>
+    <div class="share"><h2>Compartir esta página</h2>
+      <div class="social-row">
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmariocastillosv.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Compartir en Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 23v-10h3.4l.6-4H14V6.7c0-1.2.4-1.9 2-1.9h2V1.2C17.1 1.1 16 1 15 1c-3.3 0-5.4 2-5.4 5.4V9H6v4h3.6v10z"/></svg>
+        </a>
+        <a href="https://wa.me/?text=https%3A%2F%2Fmariocastillosv.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Compartir por WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M2 22l1.5-5A10 10 0 1 1 7 20.5Z"/><path d="M8 6.5q-3 2 .5 6.6t7.3 4q2.1-.6 1.8-2.7l-3.1-1.5-1.4 1.5q-2.4-1-3.7-3.5l1.3-1.6-1.3-2.9z"/></svg>
+        </a>
+        <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmariocastillosv.com%2F" target="_blank" rel="noopener noreferrer" aria-label="Compartir en X" title="X">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6.2l5.1 7.1L19.4 2H22l-7.5 8.7L22.6 22h-6.3l-5.6-7.8L4 22H1.4l8.1-9.4Zm3.5 1.8 11.7 16.4H19L7.3 3.8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-base"><span>© <span id="footerYear"></span> Mario Castillo</span>
+    <div><a href="#historia">Mi historia</a><a href="#ideas">Proyectos</a></div>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</div>
+</footer>
 <dialog aria-labelledby="title"><form method="dialog"><button aria-label="Cerrar">×</button></form><div class="tag" id="where"></div><h2 id="title"></h2><p id="what"></p><strong id="detailLabel">¿Cómo empezar?</strong><p id="how"></p></dialog>
 </body></html>

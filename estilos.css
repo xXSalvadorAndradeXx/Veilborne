@@ -30,9 +30,18 @@ a:hover,#clear:hover{color:#0067df}
 h1,h2{font:700 clamp(36px,3.6vw,52px)/1.07 Display;letter-spacing:-.055em}
 h1{font-size:clamp(80px,8.65vw,120px);line-height:.88;letter-spacing:-.07em;margin:22px 0 0 -5px}
 em{color:var(--blue);font-style:normal}
-.hand,.sign{font:clamp(42px,4vw,58px)/1 Hand;transform:rotate(-4deg);width:fit-content;color:var(--blue)}
-.hand{margin-top:6px;background:linear-gradient(transparent 79%,#ffcf25 79% 92%,transparent 92%)}
+.hand,.sign,.lema{font:clamp(42px,4vw,58px)/1 Hand;transform:rotate(-4deg);width:fit-content;color:var(--blue)}
+.hand{margin-top:6px;position:relative}
 .intro p{font-size:clamp(18px,1.6vw,23px);line-height:1.42;letter-spacing:-.03em;margin:30px 0 23px}
+.intro p{text-wrap:balance}
+.lema{display:block;font-size:clamp(30px,3.25vw,46px);letter-spacing:normal;margin:14px 0 36px}
+.lema span{position:relative;white-space:nowrap}
+.hand::after,.lema span::after{content:"";position:absolute;left:0;right:0;bottom:-.05em;height:.075em;background:var(--blue);border-radius:60% 25% 55% 30%;z-index:-1}
+.lema span::after{bottom:.025em;right:-3.5ch;height:.18em;background:#e7ac0b}
+@media(max-width:780px){
+  .lema{font-size:clamp(24px,7.8vw,40px);margin:12px auto 28px}
+  .lema span::after{left:-1.75ch;right:-1.75ch}
+}
 .portrait{align-self:end;position:relative;isolation:isolate}
 .portrait img{width:100%;height:auto;display:block;border-radius:49% 49% 0 0;border:7px solid white;border-bottom:none}
 .portrait:before,.portrait:after{content:"";position:absolute;inset:-4% -8% -20% 4%;background:#0e5aca;border-radius:50% 50% 0 0;z-index:-1;transform:rotate(13deg)}
@@ -160,3 +169,36 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
 @keyframes welcome-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes welcome-out{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#welcome{display:none}}
+
+/* Alinear el retrato con el inicio del texto y mantener la base bajo la onda. */
+@media(min-width:781px){
+  .hero .portrait{align-self:stretch;margin-top:clamp(46px,5vw,82px)}
+  .portrait img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:48% top;border-radius:50% 50% 0 0 / 40% 40% 0 0}
+}
+@media(max-width:780px){
+  .hero .grid{gap:16px}
+  .hero .portrait{margin-top:0}
+}
+
+.site-footer{background:#062651;color:#fff;border-top:5px solid #ffca23;padding:0}
+.foot-main,.foot-base,.social-row,.foot-base div{display:flex;align-items:center;gap:22px}
+.foot-main,.foot-base{justify-content:space-between;flex-wrap:wrap}
+.foot-main{padding:38px 0}
+.site-footer .brand img{border-radius:50%;background:white;padding:5px;width:68px}
+.site-footer .brand{font-size:23px;gap:14px}
+.site-footer .brand small{color:#c9ddfb;font:400 13px/1.5 Inter;letter-spacing:0;text-transform:none}
+.site-footer h2{font:700 14px Inter;letter-spacing:0;margin-bottom:12px}
+.social-row{gap:10px;flex-wrap:wrap}
+.social-row a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #ffffff60;border-radius:24px;background:#ffffff0d}
+.social-row svg{width:21px;height:21px;fill:currentColor}
+#socialLinks a{padding:0 14px;gap:8px}
+.foot-base{padding:22px 0;border-top:1px solid #ffffff38;color:#d4e4fa;font-size:13px}
+.site-footer a:hover,.foot-base>a{color:#ffce39}
+.site-footer a:focus-visible{outline:3px solid #ffce39;outline-offset:4px}
+.social-row a:hover{background:#ffce39;color:#062651;border-color:#ffce39}
+@media(max-width:680px){
+  .foot-main,.foot-base{flex-direction:column;text-align:center;gap:18px}
+  .foot-main{padding:28px 0}
+  .social-row{justify-content:center}
+  .site-footer .brand{text-align:left;font-size:20px}
+}
