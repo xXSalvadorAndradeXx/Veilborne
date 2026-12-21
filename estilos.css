@@ -202,3 +202,13 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
   .social-row{justify-content:center}
   .site-footer .brand{text-align:left;font-size:20px}
 }
+
+.story-videos{min-width:0;touch-action:pan-y pinch-zoom}
+.story-window{overflow:hidden}
+.story-track{display:flex;transition:transform .35s ease}
+.story-track figure{flex:0 0 100%;min-width:0}
+.story-track video{object-fit:contain}
+.story-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px;font-size:14px;font-weight:700;color:var(--blue)}
+.story-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #c6d9ed;font:24px/1 Arial}
+.story-nav button:is(:hover,:focus-visible){background:var(--blue);color:white}
+@media(prefers-reduced-motion:reduce){.story-track{transition:none}}
