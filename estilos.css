@@ -170,6 +170,19 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
 @keyframes welcome-out{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#welcome{display:none}}
 
+/* Celebración al terminar la bienvenida */
+#newYear{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at center,#0a3260f2 0%,#062651f5 58%,#04152df7 100%);animation:year-in .8s cubic-bezier(.2,.7,.2,1) both}
+#fireworks{position:absolute;inset:0;width:100%;height:100%}
+.new-year-message{position:relative;text-align:center;color:white;text-shadow:0 5px 24px #0009;animation:year-message 1.15s cubic-bezier(.16,1,.3,1) .12s both}
+.new-year-message>span:first-child{display:block;font:700 clamp(29px,7vw,66px)/1.1 Display,Arial,sans-serif;letter-spacing:-.04em}
+.new-year-message>strong{display:block;font:700 clamp(94px,25vw,230px)/.9 Display,Arial,sans-serif;letter-spacing:-.075em;color:#ffca23}
+.new-year-signoff{display:block;margin-top:18px;font:400 clamp(23px,5vw,42px)/1.25 Inter,Arial,sans-serif}
+.new-year-signoff em{position:relative;display:inline-block;margin-left:.12em;padding:0 .08em .12em;color:#ffca23;font:700 clamp(37px,8vw,70px)/1 Hand,cursive;letter-spacing:0;font-style:normal;transform:rotate(-4deg)}
+.new-year-signoff em::after{content:"";position:absolute;left:0;right:-.08em;bottom:.015em;height:.09em;background:#ffca23;border-radius:60% 25% 55% 30%;transform:rotate(-2deg)}
+@keyframes year-in{from{opacity:0}to{opacity:1}}
+@keyframes year-message{from{opacity:0;transform:translateY(24px) scale(.96);filter:blur(7px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#newYear{animation:none}.new-year-message{animation:none}}
+
 /* Alinear el retrato con el inicio del texto y mantener la base bajo la onda. */
 @media(min-width:781px){
   .hero .portrait{align-self:stretch;margin-top:clamp(46px,5vw,82px)}
