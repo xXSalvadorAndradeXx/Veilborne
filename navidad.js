@@ -40,7 +40,6 @@
     const titulo = document.createElement('figcaption');
     titulo.textContent = 'Feliz Navidad';
     figura.append(marco, titulo);
-    [...track.children].forEach(f => { f.inert = true; });
     track.prepend(figura);
     const contador = document.querySelector('.story-nav span');
     if (contador) contador.textContent = '1 de ' + track.children.length;
