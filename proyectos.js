@@ -13,8 +13,13 @@ const ideas = [
 const $ = s => document.querySelector(s);
 const d = $('#district'), c = $('#category'), q = $('#search'), modal = $('dialog');
 const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-// Cada obra requiere distrito, categoría, nombre, descripción y fecha o fuente.
-const obras = [];
+// Ejemplos demostrativos. Sustituir todos los datos y archivos antes de publicar como obras reales.
+// Campos: distrito, categoría, nombre, resumen, detalle, fecha, lugar, fotos[], video.
+const obras = [
+ [0,'Infraestructura','Mejora de camino comunitario','Ejemplo: nivelación y reparación de un tramo vecinal para facilitar el paso.','Ejemplo de ficha. Aquí irá qué trabajos se hicieron, quiénes participaron, a cuántas familias beneficia y cualquier dato verificable.','Fecha de ejemplo','Cantón de ejemplo, Jiquilisco',['media/portada.jpg'],'media/comunidad.mp4'],
+ [1,'Comunidad','Jornada de apoyo a las familias','Ejemplo: jornada comunitaria de trabajo y colaboración con vecinos.','Ejemplo de ficha. Reemplazar con la descripción real de la actividad, sus resultados y el contexto.','Fecha de ejemplo','Puerto El Triunfo',['media/portada.jpg'],'media/entrevista.mp4'],
+ [2,'Espacios públicos','Recuperación de espacio comunitario','Ejemplo: limpieza y mejora de un espacio compartido por la comunidad.','Ejemplo de ficha. Agregar materiales, etapas, participantes, resultados y fuente de información cuando estén disponibles.','Fecha de ejemplo','San Agustín',['media/portada.jpg'],'media/comunidad.mp4']
+];
 const zones = [...document.querySelectorAll('#map [data-id]')];
 let expanded=false, completed=true;
 function reset(){c.value=q.value='';}
@@ -33,7 +38,7 @@ function selectDistrict(id){
 }
 $('#municipality').onclick=()=>expand(!expanded);
 zones.forEach(zone=>{
- const activate=()=>expanded?selectDistrict(zone.dataset.id):expand(true);
+ const activate=()=>{if(!expanded)expand(true);selectDistrict(zone.dataset.id);};
  zone.onclick=activate;
  zone.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}};
 });
@@ -56,10 +61,18 @@ $('#planned').onclick=()=>switchMode(false);
 function el(tag,value){
  const node=document.createElement(tag);node.textContent=value;return node;
 }
-function openDetail([i,cat,title,what,how]){
+function openDetail([i,cat,title,what,how,date='',place='',photos=[],video='']){
  $('#where').textContent=districts[i];$('#title').textContent=title;
  $('#what').textContent=what;$('#how').textContent=how;
- $('#detailLabel').textContent=completed?'Registro de la obra':'¿Cómo empezar?';
+ $('#detailLabel').textContent=completed?'Información de la obra':'¿Cómo empezar?';
+ $('#detailDate').textContent=date;$('#detailPlace').textContent=place;
+ $('.detail-meta').hidden=!(date||place);
+ const gallery=$('#detailPhotos');gallery.replaceChildren();
+ photos.forEach((src,index)=>{const img=document.createElement('img');img.src=src;img.alt='Foto '+(index+1)+' de '+title;gallery.append(img);});
+ $('#detailVideo').replaceChildren();
+ if(video){const player=document.createElement('video');player.controls=true;player.playsInline=true;player.preload='metadata';player.src=video;player.setAttribute('aria-label','Video de '+title);$('#detailVideo').append(player);}
+ $('#detailMediaNote').hidden=!(photos.length||video);
+ $('#detailMedia').hidden=!(photos.length||video);
  modal.showModal();
 }
 function render(){
@@ -102,6 +115,7 @@ function render(){
   const [i,cat,title,what]=row;
   if((c.value && c.value!==cat)||!normalize([districts[i],...row.slice(1)].join(' ')).includes(normalize(q.value.trim())))return;
   const card=document.createElement('button');
+  if(completed&&row[7]?.length){const img=document.createElement('img');img.src=row[7][0];img.alt='Foto de ejemplo: '+title;img.loading='lazy';card.append(img);}
   card.append(el('small',districts[i]+' · '+cat),el('b',title),el('span',what),el('strong',completed?'Ver obra ↗':'Ver idea ↗'));
   card.onclick=()=>openDetail(row);cards.append(card);
  });
