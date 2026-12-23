@@ -205,7 +205,7 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
 
 .story-videos{min-width:0}
 .story-window{overflow:hidden}
-.story-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.story-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .story-track::-webkit-scrollbar{display:none}
 .story-track figure{flex:0 0 100%;min-width:0;scroll-snap-align:start}
 .story-track video{object-fit:contain}

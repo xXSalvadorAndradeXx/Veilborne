@@ -1,9 +1,6 @@
 /* Temporada navideña: se activa sola del 20 de diciembre al 4 de enero (hora de El Salvador).
    Para probar fuera de fecha: index.html?navidad=1   (para apagarla: ?navidad=0) */
 (() => {
-  // >>> PEGA AQUÍ el enlace de YouTube del video de Navidad (entre las comillas) <<<
-  const VIDEO_YOUTUBE = '';
-
   function enTemporada() {
     const forzar = new URLSearchParams(location.search).get('navidad');
     if (forzar === '1') return true;
@@ -20,50 +17,7 @@
   estilos.href = 'navidad.css';
   document.head.append(estilos);
 
-  agregarVideo();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) nevar();
-
-  /* ---------- Video "Feliz Navidad" en el carrusel ---------- */
-  function idDeYouTube(enlace) {
-    const m = enlace.trim().match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/);
-    return m ? m[1] : '';
-  }
-
-  // Debe ejecutarse antes que historia.js para que el carrusel cuente esta diapositiva.
-  function agregarVideo() {
-    const track = document.querySelector('.story-track');
-    if (!track) return;
-    const figura = document.createElement('figure');
-    const marco = document.createElement('div');
-    marco.className = 'navidad-video';
-    marco.innerHTML = '<p>¡Feliz Navidad!</p>';
-    const titulo = document.createElement('figcaption');
-    titulo.textContent = 'Feliz Navidad';
-    figura.append(marco, titulo);
-    track.prepend(figura);
-    const contador = document.querySelector('.story-nav span');
-    if (contador) contador.textContent = '1 de ' + track.children.length;
-
-    const id = idDeYouTube(VIDEO_YOUTUBE);
-    if (!id) return;
-    let iframe, visible = false;
-    const orden = accion => iframe?.contentWindow?.postMessage(JSON.stringify({event: 'command', func: accion, args: []}), '*');
-    // El reproductor solo se descarga cuando la diapositiva está a la vista.
-    new IntersectionObserver(([entrada]) => {
-      visible = entrada.intersectionRatio >= 0.5;
-      if (visible && !iframe) {
-        iframe = document.createElement('iframe');
-        iframe.title = 'Feliz Navidad';
-        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        // mute=1: los navegadores solo permiten autoplay sin sonido.
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';
-        iframe.addEventListener('load', () => { if (!visible) orden('pauseVideo'); });
-        marco.replaceChildren(iframe);
-      } else orden(visible ? 'playVideo' : 'pauseVideo');
-    }, {threshold: [0, 0.5]}).observe(figura);
-  }
 
   /* ---------- Nieve, acumulación y bolas de nieve ---------- */
   function nevar() {
