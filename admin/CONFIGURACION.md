@@ -77,6 +77,10 @@ service cloud.firestore {
 
 ## Qué registra
 
-Se guardan tipo de evento, ruta, hora del servidor, dispositivo (Móvil/PC), un identificador temporal de sesión, destino de clic sin parámetros de URL y segundos de actividad visible. No se guarda IP, nombre, correo de visitantes ni texto escrito en formularios. El promedio del panel se calcula sobre las sesiones con eventos de tiempo recibidos en las últimas 24 horas; una visita muy corta puede no generar duración.
+Se guardan tipo de evento, ruta, hora del servidor, dispositivo (Móvil/PC), un identificador temporal de sesión, destino de clic sin parámetros de URL y segundos de actividad visible. La vista de la misma página se cuenta una vez cada 10 minutos en el mismo perfil de navegador, incluso si se recarga o se abren varias pestañas. No se guarda IP, nombre, correo de visitantes ni texto escrito en formularios. El promedio del panel se calcula sobre las sesiones con eventos de tiempo recibidos en las últimas 24 horas; una visita muy corta puede no generar duración.
+
+La IP no está disponible directamente para JavaScript en el navegador. Obtenerla necesitaría una función de servidor o consultar un servicio externo. Para evitar duplicados por recargas en el mismo dispositivo, el sitio usa el almacenamiento local del navegador; borrar los datos del navegador o cambiar de navegador permite que se cuente de nuevo.
+
+La tabla muestra 10 eventos por página y usa controles anterior/siguiente. El panel escucha en tiempo real los 500 eventos más recientes; si hay más actividad, solo se paginan esos 500.
 
 Revisa el volumen y el uso de Firestore en Firebase Console. Cada visita, clic y bloque de tiempo genera una escritura.

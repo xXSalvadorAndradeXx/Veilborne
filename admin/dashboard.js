@@ -5,6 +5,8 @@ import { firebaseConfig, firebaseConfigured, adminEmail } from '../js/firebase-c
 
 const $ = selector => document.querySelector(selector);
 const setup = $('#setupNotice'), login = $('#loginPanel'), dashboard = $('#dashboard');
+const pageSize = 10;
+let currentPage = 1, visibleEvents = [];
 if (!firebaseConfigured) {
   $('#connection').textContent = 'Falta configurar'; setup.hidden = false;
 } else {
@@ -48,6 +50,7 @@ if (!firebaseConfigured) {
 }
 
 function render(events) {
+  visibleEvents = events;
   const visits = events.filter(item => item.type === 'visit');
   const clicks = events.filter(item => item.type === 'click');
   const dwell = events.filter(item => item.type === 'dwell');
@@ -61,8 +64,10 @@ function render(events) {
   $('#active').textContent = new Set(visits.filter(item => item.createdAt.toDate().getTime() > Date.now() - 300000).map(item => item.sessionId)).size;
   const mobile = visits.filter(item => item.device === 'Móvil').length;
   $('#devices').textContent = `${mobile} móvil · ${visits.length - mobile} PC`;
+  const pages = Math.max(1, Math.ceil(events.length / pageSize));
+  currentPage = Math.min(currentPage, pages);
   const body = $('#eventRows'); body.replaceChildren();
-  events.slice(0, 100).forEach(item => {
+  events.slice((currentPage - 1) * pageSize, currentPage * pageSize).forEach(item => {
     const time = item.createdAt?.toDate?.(); if (!time) return;
     const row = document.createElement('tr');
     const values = [time.toLocaleString([], {dateStyle:'short',timeStyle:'medium'}), label(item), item.type === 'click' ? `${item.target || 'Elemento'}${item.destination ? ` → ${item.destination}` : ''}` : item.page || '/', item.device || '—', item.type === 'dwell' ? formatDuration(item.seconds || 0) : '—'];
@@ -70,6 +75,12 @@ function render(events) {
     body.append(row);
   });
   $('#empty').hidden = events.length > 0;
+  $('#pagination').hidden = events.length === 0;
+  $('#pageLabel').textContent = `Página ${currentPage} de ${pages}`;
+  $('#previousPage').disabled = currentPage <= 1;
+  $('#nextPage').disabled = currentPage >= pages;
 }
+$('#previousPage').onclick = () => { if (currentPage > 1) { currentPage--; render(visibleEvents); } };
+$('#nextPage').onclick = () => { if (currentPage < Math.ceil(visibleEvents.length / pageSize)) { currentPage++; render(visibleEvents); } };
 function label(item) { return item.type === 'visit' ? 'Visita' : item.type === 'click' ? 'Clic' : item.type === 'dwell' ? 'Tiempo' : item.type; }
 function formatDuration(value) { const seconds = Math.max(0, Math.round(Number(value) || 0)); return seconds < 60 ? `${seconds} s` : `${Math.floor(seconds / 60)} min ${seconds % 60} s`; }

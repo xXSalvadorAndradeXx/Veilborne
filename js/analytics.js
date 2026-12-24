@@ -17,7 +17,14 @@ if (firebaseConfigured) {
     type, page, device, sessionId, createdAt: serverTimestamp(), ...extra
   }).catch(() => {});
 
-  send('visit');
+  const visitKey = `veilborne_last_visit:${page}`;
+  let countVisit = true;
+  try {
+    const lastVisit = Number(localStorage.getItem(visitKey) || 0);
+    countVisit = Date.now() - lastVisit >= 10 * 60 * 1000;
+    if (countVisit) localStorage.setItem(visitKey, String(Date.now()));
+  } catch {}
+  if (countVisit) send('visit');
   document.addEventListener('click', event => {
     const element = event.target.closest('a,button,[role="button"],input,select');
     if (!element || element.closest('#adminDashboard')) return;

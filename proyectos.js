@@ -126,7 +126,3 @@ d.onchange=()=>{const id=d.value;if(!expanded)expand(true);selectDistrict(id);};
 [c,q].forEach(field=>field.oninput=render);
 $('#clear').onclick=()=>selectDistrict('');
 expand(false);switchMode(obras.length>0);
-function toggle(open){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);}
-$('#menu').onclick=()=>toggle(!$('#nav').classList.contains('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))toggle(false);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);});
