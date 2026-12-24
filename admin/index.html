@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-SV">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panel de visitas | Mario Castillo</title>
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header><a href="../index.html">← Volver al sitio</a><span id="connection">Configurando Firebase…</span></header>
+    <section id="setupNotice" class="notice" hidden>Configura Firebase siguiendo <a href="CONFIGURACION.md">la guía de configuración</a>.</section>
+    <section id="loginPanel" class="login" hidden>
+      <p class="eyebrow">Acceso privado</p><h1>Panel de visitas</h1>
+      <p>Inicia sesión con el correo administrador configurado en Firebase.</p>
+      <form id="loginForm"><label>Correo<input id="email" type="email" autocomplete="username" required></label><label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label><button>Iniciar sesión</button></form>
+      <p id="loginError" class="error" role="alert"></p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="heading"><div><p class="eyebrow">En vivo · últimas 24 horas</p><h1>Visitas del sitio</h1></div><div class="account"><span id="userEmail"></span><button id="logout" class="secondary">Salir</button></div></div>
+      <div class="metrics">
+        <article><span>Visitas</span><strong id="visits">—</strong><small>cargas de página</small></article>
+        <article><span>Clics</span><strong id="clicks">—</strong><small>interacciones</small></article>
+        <article><span>Tiempo promedio</span><strong id="average">—</strong><small>por sesión observada</small></article>
+        <article><span>Activos recientes</span><strong id="active">—</strong><small>visitas en los últimos 5 min</small></article>
+      </div>
+      <div class="device-row"><strong>Dispositivos</strong><span id="devices">Esperando actividad…</span><span class="live"><i></i> Actualización en tiempo real</span></div>
+      <section class="events"><div class="events-head"><h2>Actividad reciente</h2><span id="updated">Conectando…</span></div><p id="readError" class="read-error" role="alert" hidden></p><div class="table-wrap"><table><thead><tr><th>Día y hora</th><th>Actividad</th><th>Página o elemento</th><th>Dispositivo</th><th>Tiempo</th></tr></thead><tbody id="eventRows"></tbody></table></div><p id="empty" hidden>Aún no hay eventos. Abre el sitio en otra pestaña para generar la primera visita.</p></section>
+    </section>
+  </main>
+</body>
+</html>
