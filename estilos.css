@@ -107,7 +107,7 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
 .portrait{width:min(82%,365px);margin:10px auto 0;transform:none}
 #places{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:14px 4px;text-align:center}
 .story,#ideas{padding:54px 0}footer.bar{flex-direction:column;gap:14px}
-.holiday{padding:54px 0}.holiday-inner{grid-template-columns:minmax(0,1fr);gap:26px}.holiday-copy{text-align:center}.holiday-copy .tag{justify-content:center}.holiday-copy p{margin-inline:auto}.holiday-sign{margin:20px auto 0}.holiday-player{height:auto;aspect-ratio:16/9}.holiday-player iframe{display:block}
+.holiday{padding:54px 0}.holiday-inner{grid-template-columns:minmax(0,1fr);gap:26px}.holiday-copy{text-align:center}.holiday-copy .tag{justify-content:center}.holiday-copy p{margin-inline:auto}.holiday-sign{margin:20px auto 0}.holiday-player{height:min(62svh,560px);aspect-ratio:auto}.holiday-player iframe{display:block}
 }
 @media(max-width:580px){.filters,#cards{grid-template-columns:100%}.wrap{width:90%}#places{font-size:clamp(11px,3.4vw,15px)}.intro p{font-size:clamp(15px,4.3vw,18px)}}
 @media(max-width:580px){#cards button img{height:175px}.detail-photos{grid-template-columns:1fr}dialog{padding:24px}dialog h2{font-size:28px}}
