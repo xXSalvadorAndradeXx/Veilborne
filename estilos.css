@@ -84,10 +84,19 @@ dialog{width:min(92%,530px);padding:36px;border:none;border-radius:20px;color:in
 dialog h2{font-size:34px}
 dialog button{float:right;font:30px/1 Arial}
 dialog::backdrop{background:#041934aa}
+body.modal-scroll-lock{position:fixed;top:var(--modal-lock-top);left:0;right:0;width:100%;overflow:hidden}
 .detail-meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:#435873;font-size:14px}
 .sample-note{padding:10px 14px;border-radius:10px;background:#fff4ce;color:#634b00;font-size:13px}
 .detail-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
-dialog .detail-photos img{width:100%;height:190px;max-height:none;object-fit:cover;border-radius:12px}
+.detail-photos .photo-open{display:block;width:100%;padding:0;overflow:hidden;border:0;border-radius:12px;background:#e7effa;line-height:0}
+.detail-photos .photo-open:focus-visible{outline:3px solid #ffca23;outline-offset:3px}
+dialog .detail-photos img{display:block;width:100%;height:190px;max-height:none;object-fit:cover;border-radius:12px;transition:transform .2s}
+.detail-photos .photo-open:hover img{transform:scale(1.035)}
+.photo-viewer{position:relative;width:fit-content;max-width:94vw;max-height:92vh;padding:14px;border:0;border-radius:18px;background:#fff;overflow:visible}
+.photo-viewer form{position:absolute;z-index:1;top:20px;right:20px}
+.photo-viewer form button{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#072550e8;color:white;font-size:28px}
+.photo-viewer>img{display:block;width:auto;height:auto;max-width:calc(94vw - 28px);max-height:calc(92vh - 28px);object-fit:contain;border-radius:10px}
+.photo-viewer::backdrop{background:#041934e8}
 .detail-video video{width:100%;margin:14px 0 2px;border-radius:14px}
 footer{padding:35px 0;font-size:14px}
 @media(max-width:1000px){
