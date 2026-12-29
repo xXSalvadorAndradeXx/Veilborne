@@ -19,7 +19,8 @@
       <p id="loginError" class="error" role="alert"></p>
     </section>
     <section id="dashboard" hidden>
-      <div class="heading"><div><p class="eyebrow">En vivo · últimas 24 horas</p><h1>Visitas del sitio</h1></div><div class="account"><span id="userEmail"></span><button id="logout" class="secondary">Salir</button></div></div>
+      <div class="heading"><div><p class="eyebrow">Registro diario · en vivo</p><h1>Actividad del sitio</h1></div><div class="account"><span id="userEmail"></span><button id="logout" class="secondary">Salir</button></div></div>
+      <div class="day-picker"><button id="previousDay" class="secondary" aria-label="Ver día anterior">← Día anterior</button><label>Día<input id="dayFilter" type="date"></label><button id="nextDay" class="secondary" aria-label="Ver día siguiente">Día siguiente →</button><strong id="selectedDay"></strong></div>
       <div class="metrics">
         <article><span>Visitas</span><strong id="visits">—</strong><small>cargas de página</small></article>
         <article><span>Clics</span><strong id="clicks">—</strong><small>interacciones</small></article>

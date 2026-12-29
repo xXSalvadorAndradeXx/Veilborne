@@ -38,7 +38,7 @@
     zonas.forEach(z => { z.nieve = []; });
 
     const nuevoCopo = inicial => ({x: azar(0, ancho), y: inicial ? azar(0, alto) : azar(-40, -5),
-      r: azar(1.5, 4.2), v: azar(28, 70), fase: azar(0, 6.28)});
+      r: azar(3.2, 5.4), v: azar(28, 70), fase: azar(0, 6.28), giro: azar(-.35, .35), angulo: azar(0, 6.28)});
 
     function ajustar() {
       const escala = Math.min(devicePixelRatio || 1, 2);
@@ -122,6 +122,34 @@
       ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); ctx.stroke();
     }
 
+    function dibujarCopo(x, y, r, angulo) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angulo);
+      ctx.beginPath();
+      for (let brazo = 0; brazo < 6; brazo++) {
+        const a = brazo * Math.PI / 3;
+        const ux = Math.cos(a), uy = Math.sin(a);
+        ctx.moveTo(-ux * r * .14, -uy * r * .14);
+        ctx.lineTo(ux * r, uy * r);
+        const bx = ux * r * .56, by = uy * r * .56;
+        for (const lado of [-1, 1]) {
+          const rama = a + Math.PI + lado * .72;
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(rama) * r * .34, by + Math.sin(rama) * r * .34);
+        }
+      }
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(48,105,165,.8)';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.15;
+      ctx.stroke();
+      ctx.restore();
+    }
+
     let antes = performance.now();
     function cuadro(ahora) {
       const dt = Math.min(.05, (ahora - antes) / 1000);
@@ -136,6 +164,7 @@
         const yPrevio = c.y;
         c.y += c.v * dt;
         c.x += Math.sin(ahora / 900 + c.fase) * 14 * dt;
+        c.angulo += c.giro * dt;
         for (const z of zonas) {
           if (z.oculta) continue;
           const i = Math.floor((c.x - z.x) / PASO);
@@ -144,7 +173,7 @@
           if (yPrevio < tope && c.y >= tope) { depositar(z, i, c.r * .8); copos[k] = nuevoCopo(false); return; }
         }
         if (c.y > alto + 5) copos[k] = nuevoCopo(false);
-        else circulo(c.x, c.y, c.r);
+        else dibujarCopo(c.x, c.y, c.r, c.angulo);
       });
 
       zonas.forEach(z => {
