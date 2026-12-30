@@ -22,6 +22,8 @@ a:hover,#clear:hover{color:#0067df}
 .btn span{font:21px/1 Arial}
 .btn:hover{background:var(--ink);color:white;transform:translateY(-2px)}
 #menu{display:none}
+.scroll-progress{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#063da91c;pointer-events:none}
+.scroll-progress span{display:block;width:100%;height:100%;background:#ffca23;transform:scaleX(0);transform-origin:left center}
 .grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
 .hero{background:linear-gradient(108deg,#f7fcff,#deefff 55%,#a2d6ff);position:relative;overflow:hidden}
 .intro{padding:clamp(42px,4.2vw,70px) 0 100px;position:relative;z-index:1}
@@ -116,7 +118,7 @@ h1{font-size:clamp(54px,10.6vw,78px);margin:16px auto 0}h1 br{display:none}h1 em
 .portrait{width:min(82%,365px);margin:10px auto 0;transform:none}
 #places{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:14px 4px;text-align:center}
 .story,#ideas{padding:54px 0}footer.bar{flex-direction:column;gap:14px}
-.holiday{padding:54px 0}.holiday-inner{grid-template-columns:minmax(0,1fr);gap:26px}.holiday-copy{text-align:center}.holiday-copy .tag{justify-content:center}.holiday-copy p{margin-inline:auto}.holiday-sign{margin:20px auto 0}.holiday-player{height:auto;aspect-ratio:16/9}.holiday-player iframe{display:block}
+ .holiday{padding:54px 0 38px}.holiday-inner{grid-template-columns:minmax(0,1fr);gap:26px}.holiday-copy{text-align:center}.holiday-copy .tag{justify-content:center}.holiday-copy p{margin-inline:auto}.holiday-sign{margin:20px auto 0}.holiday-player{height:auto;aspect-ratio:16/9}.holiday-player iframe{display:block}
 }
 @media(max-width:580px){.filters,#cards{grid-template-columns:100%}.wrap{width:90%}#places{font-size:clamp(11px,3.4vw,15px)}.intro p{font-size:clamp(15px,4.3vw,18px)}}
 @media(max-width:580px){#cards button img{height:175px}.detail-photos{grid-template-columns:1fr}dialog{padding:24px}dialog h2{font-size:28px}}
